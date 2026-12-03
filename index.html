@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Architectural Designer</title>
+<title>index</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6497,7 +6497,7 @@ html body #notes > svg:first-child{position:relative !important;top:45px !import
     if(!el){
       el=document.createElement("div");
       el.id="ph-scale";
-      el.innerHTML='<div class="ph-head">Оценка фотографий ✓<span class="ph-n-done"></span></div><div class="ph-track"><i class="ph-like"></i><i class="ph-dis"></i></div><div class="ph-legend"><span class="ph-lg like ph-n-like"></span><span class="ph-lg dis ph-n-dis"></span></div>';
+      el.innerHTML='<div class="ph-head">Оценка фотографий ✓<span class="ph-n-done"></span></div><div class="ph-track"><i class="ph-like"></i><i class="ph-dis"></i></div><div class="ph-legend"><span class="ph-lg like ph-n-like"></span><span class="ph-lg dis ph-n-dis"></span></div><div class="qa-hint ph-hint"></div>';
       anchor.insertAdjacentElement("afterend",el);
     }
     return el;
@@ -6514,6 +6514,22 @@ html body #notes > svg:first-child{position:relative !important;top:45px !import
     el.querySelector(".ph-n-dis").textContent="Не нравится "+d;
     el.querySelector(".ph-like").style.width=(l/base*100)+"%";
     el.querySelector(".ph-dis").style.width=(d/base*100)+"%";
+    var unrated=0, unratedBlocks=[];
+    all.forEach(function(c){
+      if(c.querySelector(".pr-like.on,.pr-dislike.on")) return;
+      unrated++;
+      var card=c.closest(".section-card"), num=card&&card.querySelector(".blk-num");
+      var n=num?parseInt(num.textContent.replace(/\D/g,""),10):null;
+      if(n!==null && unratedBlocks.indexOf(n)===-1) unratedBlocks.push(n);
+    });
+    unratedBlocks.sort(function(a,b){return a-b;});
+    var hintEl=el.querySelector(".ph-hint"); var hint="";
+    if(total && unrated>0){
+      var pf = unrated%10===1 && unrated%100!==11 ? "фотография" : ((unrated%10>=2&&unrated%10<=4&&(unrated%100<12||unrated%100>14)) ? "фотографии" : "фотографий");
+      var head = unrated===1 ? "Без оценки осталась 1 фотография" : "Без оценок осталось "+unrated+" "+pf;
+      hint = head+": "+(unratedBlocks.length===1?"в блоке ":"в блоках ")+unratedBlocks.join(", ")+".";
+    }
+    hintEl.textContent=hint;
   }
   document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest(".pr-like,.pr-dislike")) setTimeout(update,0); },true);
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){setTimeout(update,0);}); else setTimeout(update,0);
@@ -8637,4 +8653,5 @@ html body .call-block .ctree3 {
 <style id="rv-icon-offset">:root:root:root:root:root:root:root:root:root body .rv-pdf-pill.rv-pdf-pill{position:relative !important}:root:root:root:root:root:root:root:root:root body .rv-pdf-pill.rv-pdf-pill .rv-pdf-img.rv-pdf-img{width:64px !important;height:64px !important;min-width:64px !important;max-width:64px !important;min-height:64px !important;max-height:64px !important;position:absolute !important;left:60px !important;top:50% !important;transform:translateY(-50%) !important;margin:0 !important;order:0 !important;object-fit:contain !important;aspect-ratio:auto !important;flex:none !important}</style>
 <style id="rv-icon-label">:root:root:root:root:root:root:root:root:root body .rv-pdf-pill.rv-pdf-pill{padding-left:138px !important;padding-right:14px !important;justify-content:center !important;text-align:center !important}:root:root:root:root:root:root:root:root:root body .rv-pdf-pill.rv-pdf-pill .rv-pdf-lbl{white-space:normal !important;line-height:1.15 !important;text-align:center !important;margin:0 !important;flex:1 1 auto !important;min-width:0 !important}</style>
 <style id="save-icon-size">:root:root:root:root:root:root body .lp-save-img img,:root:root:root:root:root:root body .lp-save-img.lp-save-img img{width:64px !important;height:64px !important;min-width:64px !important;max-width:64px !important;max-height:64px !important;object-fit:contain !important;margin:0 auto !important}</style>
+<style id="hints-same-style">:root:root:root body #qa-scale .qa-hint,:root:root:root body #ph-scale .ph-hint,:root:root:root body #qa-scale .qa-hint.qa-hint,:root:root:root body #ph-scale .ph-hint.ph-hint{display:block !important;margin:10px 0 0 !important;padding:0 !important;font-family:Jost,"Helvetica Neue",Arial,sans-serif !important;font-style:italic !important;font-weight:400 !important;font-size:13px !important;line-height:19.5px !important;letter-spacing:.39px !important;color:#CE1312 !important;text-align:center !important;min-height:0 !important}</style>
 </body></html>
