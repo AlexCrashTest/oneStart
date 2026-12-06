@@ -12,7 +12,7 @@
 #pre-loader .pl-rule{display:block;width:308px;height:2px;background:linear-gradient(90deg,rgba(196,164,104,0) 0%,#C4A468 50%,rgba(196,164,104,0) 100%);background-size:200% 100%;transform-origin:center;animation:pl-rule 8s ease-in-out infinite,pl-tone 8s linear infinite}
 @keyframes pl-tone{from{background-position:100% 0}to{background-position:-100% 0}}
 @keyframes pl-rule{0%,100%{transform:scaleX(.15)}50%{transform:scaleX(1)}}
-#pre-loader .pl-logo{position:relative;z-index:1;display:flex;align-items:center;gap:14px;height:50px}
+#pre-loader .pl-logo{position:relative;z-index:1;display:flex;align-items:center;gap:10px;height:50px}
 #pre-loader .pl-logo .brand-mark{display:block;height:50px;width:auto}
 #pre-loader .pl-logo .brand-svg{display:block;width:245px;height:50px;color:inherit}
 #pre-loader.pl-done{opacity:0;visibility:hidden;pointer-events:none}
@@ -732,7 +732,7 @@
       <span class="ts-bar" aria-hidden="true">
         <svg class="ts-ic ts-ic-moon" viewBox="0 0 24 24" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
         <span class="ts-knob"></span>
-        <svg class="ts-ic ts-ic-sun" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ts-ic ts-ic-sun" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="5.2"/><path d="M17 13.1L22.8 12L17 10.9ZM14.76 16.32L19.64 19.64L16.32 14.76ZM10.9 17L12 22.8L13.1 17ZM7.68 14.76L4.36 19.64L9.24 16.32ZM7 10.9L1.2 12L7 13.1ZM9.24 7.68L4.36 4.36L7.68 9.24ZM13.1 7L12 1.2L10.9 7ZM16.32 9.24L19.64 4.36L14.76 7.68Z"/></svg>
       </span>
     </button>
 
@@ -5022,12 +5022,12 @@ window.addEventListener('load', function () {
 :root:root body #themeToggleBtn svg.ts-ic {
   position: absolute !important;
   top: 50% !important;
-  margin-top: -7px !important;
-  width: 14px !important;
-  height: 14px !important;
+  margin-top: -9px !important;
+  width: 18px !important;
+  height: 18px !important;
   transition: opacity .3s ease;
-  fill: none !important;
-  stroke: #111111 !important;
+  fill: #111111 !important;
+  stroke: none !important;
   stroke-width: 1.6 !important;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -5057,10 +5057,10 @@ window.addEventListener('load', function () {
 }
 :root:root body #themeToggleBtn[aria-checked="true"] .ts-knob { left: 4px; }
 :root:root body #themeToggleBtn .ts-bar { background: rgba(255, 255, 255, .6) !important; }
-:root:root body #themeToggleBtn[aria-checked="true"] .ts-bar { border-color: #ECE7DC; background: rgba(17, 17, 17, .6) !important; }
-:root:root body #themeToggleBtn[aria-checked="true"] svg.ts-ic { stroke: #ECE7DC !important; }
-:root:root body #themeToggleBtn .ts-ic-moon { left: 6px !important; right: auto !important; }
-:root:root body #themeToggleBtn .ts-ic-sun { left: 23px !important; right: auto !important; }
+:root:root body #themeToggleBtn[aria-checked="true"] .ts-bar { border-color: #5A5A5A; background: rgba(17, 17, 17, .6) !important; }
+:root:root body #themeToggleBtn[aria-checked="true"] svg.ts-ic { fill: #ECE7DC !important; }
+:root:root body #themeToggleBtn .ts-ic-moon { left: 3px !important; right: auto !important; }
+:root:root body #themeToggleBtn .ts-ic-sun { width: 16px !important; height: 16px !important; margin-top: -8px !important; left: 22px !important; right: auto !important; }
 :root:root body #themeToggleBtn[aria-checked="true"] .ts-ic-moon { opacity: 0 !important; }
 :root:root body #themeToggleBtn[aria-checked="false"] .ts-ic-sun { opacity: 0 !important; }
 </style>
@@ -5077,10 +5077,11 @@ window.addEventListener('load', function () {
     transform: none !important;
   }
   :root:root body .site-header.is-compact .header-bg-image { display: none !important; }
-  :root:root:root:root body .site-header.is-compact .header-glass-layer { bottom: auto !important; height: 82px !important; width: 100% !important; border-bottom: 4px solid #000 !important; }
-  :root:root body .site-header.is-compact { height: 82px !important; min-height: 82px !important; border-bottom: 0 !important; }
-  :root:root body .site-header.is-compact .header-clip-wrapper { height: 82px !important; }
-  :root:root body .site-header.is-compact::after { bottom: 0px !important; height: 4px !important; }
+  :root:root:root:root body .site-header.is-compact .header-glass-layer { bottom: auto !important; height: 81px !important; width: 100% !important; border-bottom: 3px solid #000 !important; }
+  :root:root body .site-header.is-compact::before { height: 3px !important; }
+  :root:root body .site-header.is-compact { height: 81px !important; min-height: 81px !important; border-bottom: 0 !important; }
+  :root:root body .site-header.is-compact .header-clip-wrapper { height: 81px !important; }
+  :root:root body .site-header.is-compact::after { bottom: 0px !important; height: 3px !important; }
   :root:root body .site-header.is-compact .header-glass-layer {
     background: transparent !important;
     background-image: none !important;
@@ -5088,8 +5089,8 @@ window.addEventListener('load', function () {
     -webkit-backdrop-filter: none !important;
   }
   :root:root body .site-header.is-compact {
-    backdrop-filter: blur(6px) saturate(1.1) !important;
-    -webkit-backdrop-filter: blur(6px) saturate(1.1) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
   :root:not([data-theme="dark"]) body .site-header.is-compact { background: rgba(255, 255, 255, .4) !important; }
   :root[data-theme="dark"] body .site-header.is-compact { background: rgba(16, 18, 16, .4) !important; }
@@ -9024,6 +9025,46 @@ html body .call-block .ctree3 {
 <style id="menu-active-dark-translucent">html body #siteNavDropdown.site-nav-dropdown a:not(#navPdfLink):not(#navPdfLink2):hover,html body #siteNavDropdown.site-nav-dropdown a:not(#navPdfLink):not(#navPdfLink2):focus-visible,html body #siteNavDropdown.site-nav-dropdown a:not(#navPdfLink):not(#navPdfLink2):active,html body #siteNavDropdown.site-nav-dropdown a:not(#navPdfLink):not(#navPdfLink2).cur,html body #siteNavDropdown.site-nav-dropdown a:not(#navPdfLink):not(#navPdfLink2)[aria-current="page"]{background:rgba(0,0,0,.6) !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border-radius:10px !important;outline:none !important}html body #siteNavDropdown.site-nav-dropdown a:not(#navPdfLink):not(#navPdfLink2):hover .n,html body #siteNavDropdown.site-nav-dropdown a:not(#navPdfLink):not(#navPdfLink2):focus-visible .n,html body #siteNavDropdown.site-nav-dropdown a:not(#navPdfLink):not(#navPdfLink2):active .n{color:#fff !important}</style><style id="menu-active-dark-translucent-2">html body #bm-panel a:not(#navPdfLink):not(#navPdfLink2):hover,html body #bm-panel a:not(#navPdfLink):not(#navPdfLink2):focus-visible,html body #bm-panel a:not(#navPdfLink):not(#navPdfLink2):active,html body #bm-panel a:not(#navPdfLink):not(#navPdfLink2).cur,html body #bm-panel a:not(#navPdfLink):not(#navPdfLink2)[aria-current="page"],html body #proj-menu a:not(#navPdfLink):not(#navPdfLink2):hover,html body #proj-menu a:not(#navPdfLink):not(#navPdfLink2):focus-visible,html body #proj-menu a:not(#navPdfLink):not(#navPdfLink2):active,html body #proj-menu a:not(#navPdfLink):not(#navPdfLink2).cur,html body #siteNavDropdown a:not(#navPdfLink):not(#navPdfLink2):hover,html body #siteNavDropdown a:not(#navPdfLink):not(#navPdfLink2):focus-visible,html body #siteNavDropdown a:not(#navPdfLink):not(#navPdfLink2):active{background:rgba(0,0,0,.6) !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border-radius:10px !important;outline:none !important;-webkit-tap-highlight-color:transparent !important}</style><style id="overlay-below-header">html body #review-overlay,html body #report-preview{top:var(--hdr-bottom,0px) !important;left:0 !important;right:0 !important;bottom:0 !important;background:rgba(0,0,0,.6) !important;-webkit-backdrop-filter:blur(10px) !important;backdrop-filter:blur(10px) !important}</style><script id="overlay-hdr-bottom">(function(){function set(){var h=document.getElementById("siteHeader")||document.querySelector("#ah .site-head");var b=h?Math.max(0,Math.round(h.getBoundingClientRect().bottom)):0;document.documentElement.style.setProperty("--hdr-bottom",b+"px");}var t=false;function q(){if(t)return;t=true;requestAnimationFrame(function(){t=false;set();});}set();window.addEventListener("scroll",q,{passive:true});window.addEventListener("resize",q);document.addEventListener("transitionend",q,true);document.addEventListener("click",q,true);setInterval(set,400);})();</script><style id="review-sticky-top">html body #review-overlay{padding:5px 16px 16px !important;align-items:flex-start !important}html body #review-overlay .rv-box{display:flex !important;flex-direction:column !important;overflow:hidden !important;max-height:calc(100dvh - var(--hdr-bottom,0px) - 21px) !important}html body #review-overlay .rv-scroll{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important;overscroll-behavior:contain !important;-webkit-overflow-scrolling:touch}html body #review-overlay .rv-box > .rv-top{flex:none !important}html body #review-overlay .rv-box > .rv-top{position:relative !important;z-index:5 !important;background:var(--bg-card,var(--bg)) !important;border-radius:14px 14px 0 0 !important}</style><style id="review-top-like-pdf">html body #review-overlay .rv-box > .rv-top{display:flex !important;justify-content:space-between !important;align-items:center !important;gap:12px !important;padding:14px 16px !important;border-bottom:1px solid var(--border-color) !important;border-radius:14px 14px 0 0 !important;background:var(--bg-card,var(--bg)) !important;color:var(--fg) !important}html body #review-overlay .rv-box > .rv-top h3{font:600 18px/1.2 var(--font-body) !important;letter-spacing:0 !important;text-transform:none !important;color:var(--fg) !important;margin:0 !important;-webkit-text-stroke:0 !important;text-shadow:none !important}</style><script id="rv-wrap-scroll">(function(){function wrap(){var box=document.querySelector("#review-overlay .rv-box");if(!box||box.getAttribute("data-wrapped"))return;box.setAttribute("data-wrapped","1");var top=box.querySelector(":scope > .rv-top");var sc=document.createElement("div");sc.className="rv-scroll";[].slice.call(box.children).forEach(function(k){if(k!==top)sc.appendChild(k);});box.appendChild(sc);}var mo=new MutationObserver(function(){wrap();});mo.observe(document.body,{childList:true,subtree:true});wrap();})();</script><style id="review-match-pdf-header">html body #review-overlay .rv-box{padding:0 !important;background:var(--bg-card,var(--bg)) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}html body #review-overlay .rv-box > .rv-top{margin:0 !important;padding:14px 16px !important;border-bottom:1px solid var(--border-color) !important;border-radius:0 !important;gap:12px !important}html body #review-overlay .rv-box > .rv-top h3{font:600 18px/1.2 var(--font-body) !important}html body #review-overlay .rv-scroll{padding:16px 20px 20px !important;box-sizing:border-box !important}</style><style id="pdf-preview-below-header">html body #report-preview{padding:5px 16px 16px !important;align-items:flex-start !important}html body #report-preview .rp-box{max-height:calc(100dvh - var(--hdr-bottom,0px) - 21px) !important;max-height:calc(100vh - var(--hdr-bottom,0px) - 21px) !important;margin:0 !important}</style><style id="desktop-group-frame">@media (min-width: 900px){:root:root body .notes-wrapper.notes-wrapper{outline:1px solid #d4d4d8 !important;outline-offset:14px !important;border-radius:14px !important}:root:root:not([data-theme="light"]) body .notes-wrapper.notes-wrapper,:root:root[data-theme="dark"] body .notes-wrapper.notes-wrapper{outline-color:#262626 !important}}</style><style id="date-unit-no-backdrop">html body .date-unit,html body .date-unit .date-pair.date-pair{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}</style>
 <style id="mobile-compact-final">
 @media (max-width: 860px) {
+  :root:root body .site-header.is-compact .header-bg-layer {
+    -webkit-backdrop-filter: blur(6px) saturate(1.1) !important;
+    backdrop-filter: blur(6px) saturate(1.1) !important;
+  }
+  :root:root body #siteNavDropdown.site-nav-dropdown,
+  :root:root body #bm-panel {
+    background: rgba(15, 15, 15, .22) !important;
+    border: 1px solid rgba(0, 0, 0, .85) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(1.2) !important;
+    backdrop-filter: blur(8px) saturate(1.2) !important;
+  }
+  :root:root body .site-header:not(.is-compact) .brand-mark { width: 49px !important; height: 50px !important; }
+  :root:root body .site-header:not(.is-compact) .brand-svg { width: 245px !important; height: 50px !important; }
+  :root:root body .site-header:not(.is-compact) .brand-lockup { margin-left: 0 !important; }  :root:root body .site-header:not(.is-compact) .header-controls {
+    width: 93px !important;
+    transform: translate(2px, 5px) !important;
+  }
+  :root:root body .site-header:not(.is-compact) #menuToggleBtn {
+    flex: none !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    margin-left: -2px !important;
+  }
+  :root:root body .site-header:not(.is-compact) #menuToggleBtn svg { width: 30px !important; height: 30px !important; }
+  :root:root body .site-header:not(.is-compact) #menuToggleBtn svg line { stroke-width: 2.2px !important; stroke-linecap: round !important; }
+  :root:root body .site-header:not(.is-compact) #menuToggleBtn svg line:first-child { transform: translateY(-1.5px) !important; }
+  :root:root body .site-header:not(.is-compact) #menuToggleBtn svg line:last-child { transform: translateY(1.5px) !important; }
+  :root:root body #menuToggleBtn svg line { stroke: #CE1312 !important; }
+  :root[data-theme="dark"] body #menuToggleBtn svg line { stroke: #C4A468 !important; }
+  :root:root:root[data-theme="dark"] body .site-header.is-compact #menuToggleBtn.control-btn.control-btn svg line { stroke: #C4A468 !important; }
+  :root:root:root[data-theme="light"] body .site-header:not(.is-compact) #menuToggleBtn.control-btn.control-btn svg line { stroke: #111111 !important; }
+  :root:root:root[data-theme="light"] body .site-header.is-compact #menuToggleBtn.control-btn.control-btn svg line { stroke: #111111 !important; }
+  :root:root body #themeToggleBtn[aria-checked="true"] .ts-knob { background: #C4A468 !important; }
+  :root:root body .site-header:not(.is-compact) button[aria-expanded] {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
   :root:root body .site-header.is-compact .header-content-layer {
     justify-content: flex-start !important;
     padding-left: 10px !important;
@@ -9054,10 +9095,11 @@ html body .call-block .ctree3 {
     height: 50px !important;
   }
   :root:root body .site-header.is-compact .header-bg-image { display: none !important; }
-  :root:root:root:root body .site-header.is-compact .header-glass-layer { bottom: auto !important; height: 82px !important; width: 100% !important; border-bottom: 4px solid #000 !important; }
-  :root:root body .site-header.is-compact { height: 82px !important; min-height: 82px !important; border-bottom: 0 !important; }
-  :root:root body .site-header.is-compact .header-clip-wrapper { height: 82px !important; }
-  :root:root body .site-header.is-compact::after { bottom: 0px !important; height: 4px !important; }
+  :root:root:root:root body .site-header.is-compact .header-glass-layer { bottom: auto !important; height: 81px !important; width: 100% !important; border-bottom: 3px solid #000 !important; }
+  :root:root body .site-header.is-compact::before { height: 3px !important; }
+  :root:root body .site-header.is-compact { height: 81px !important; min-height: 81px !important; border-bottom: 0 !important; }
+  :root:root body .site-header.is-compact .header-clip-wrapper { height: 81px !important; }
+  :root:root body .site-header.is-compact::after { bottom: 0px !important; height: 3px !important; }
   :root:root body .site-header.is-compact .header-glass-layer {
     background: transparent !important;
     background-image: none !important;
